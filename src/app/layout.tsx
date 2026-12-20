@@ -3,15 +3,15 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/my-components/Navbar/Navbar";
 import { AuthProvider } from "@/lib/AuthProvider";
+import Footer from "@/my-components/Footer/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { Tiro_Bangla } from "next/font/google";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const tiroBangla = Tiro_Bangla({
+  subsets: ["bengali", "latin"],
+  weight: ["400"],
+  variable: "--font-tiro-bangla",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -26,11 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="bn" className={tiroBangla.variable}>
       <body>
         <AuthProvider>
           <Navbar />
           {children}
+          <Footer />
         </AuthProvider>
       </body>
     </html>

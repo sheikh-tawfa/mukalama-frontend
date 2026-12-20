@@ -35,15 +35,15 @@ export default function CreateSlotPage() {
     const endLocal = new Date(`${date}T${endTime}`);
 
     if (Number.isNaN(startLocal.getTime()) || Number.isNaN(endLocal.getTime())) {
-      setError("Please select a valid date and time.");
+      setError("অনুগ্রহ করে সঠিক তারিখ ও সময় নির্বাচন করুন।");
       return;
     }
     if (startLocal <= new Date()) {
-      setError("Start time must be in the future.");
+      setError("শুরুর সময় অবশ্যই ভবিষ্যতের হতে হবে।");
       return;
     }
     if (endLocal <= startLocal) {
-      setError("End time must be after start time.");
+      setError("শেষের সময় অবশ্যই শুরুর সময়ের পরে হতে হবে।");
       return;
     }
 
@@ -59,10 +59,10 @@ export default function CreateSlotPage() {
         }),
       });
 
-      setSuccess("Slot created! Redirecting to explore slots...");
+      setSuccess("স্লট তৈরি হয়েছে! আপনাকে স্লট তালিকায় নিয়ে যাওয়া হচ্ছে...");
       setTimeout(() => router.push("/slot/booking"), 800);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create slot");
+      setError(err instanceof Error ? err.message : "স্লট তৈরি করা যায়নি");
     } finally {
       setLoading(false);
     }
@@ -71,89 +71,139 @@ export default function CreateSlotPage() {
   if (authLoading || !user) return null;
 
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="mb-1 text-2xl font-semibold">Create Speaking Schedule</h1>
-      <p className="mb-6 text-sm text-gray-500">
-        Times are saved in UTC from your local timezone (
-        {Intl.DateTimeFormat().resolvedOptions().timeZone}).
-      </p>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="mb-1 block text-sm font-medium">Language</label>
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            className="w-full rounded border px-3 py-2"
-          >
-            {LANGUAGES.map((lang) => (
-              <option key={lang} value={lang}>
-                {lang}
-              </option>
-            ))}
-          </select>
+    <main className="flex min-h-screen items-start justify-center bg-[#F0FDFA] px-4 py-8 sm:items-center">
+      <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
+        <div className="mb-6">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+            স্পিকিং স্লট তৈরি করুন
+          </h1>
+          <p className="mt-1.5 text-sm text-[#64748B]">
+            আপনার স্থানীয় টাইমজোন (
+            <span className="font-medium text-[#0F766E]">
+              {Intl.DateTimeFormat().resolvedOptions().timeZone}
+            </span>
+            ) অনুযায়ী সময় UTC-তে সংরক্ষিত হবে।
+          </p>
         </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-medium">Level</label>
-          <select
-            value={level}
-            onChange={(e) => setLevel(e.target.value)}
-            className="w-full rounded border px-3 py-2"
-          >
-            {LEVELS.map((lvl) => (
-              <option key={lvl} value={lvl}>
-                {lvl}
-              </option>
-            ))}
-          </select>
-        </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="language"
+                className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+              >
+                ভাষা
+              </label>
+              <select
+                id="language"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-3 text-base text-[#0F172A] transition-colors focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
+              >
+                {LANGUAGES.map((lang) => (
+                  <option key={lang} value={lang}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        <div>
-          <label className="mb-1 block text-sm font-medium">Date</label>
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-            className="w-full rounded border px-3 py-2"
-          />
-        </div>
+            <div>
+              <label
+                htmlFor="level"
+                className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+              >
+                লেভেল
+              </label>
+              <select
+                id="level"
+                value={level}
+                onChange={(e) => setLevel(e.target.value)}
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-3 text-base text-[#0F172A] transition-colors focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
+              >
+                {LEVELS.map((lvl) => (
+                  <option key={lvl} value={lvl}>
+                    {lvl}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-sm font-medium">Start time</label>
+            <label
+              htmlFor="date"
+              className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+            >
+              তারিখ
+            </label>
             <input
-              type="time"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
               required
-              className="w-full rounded border px-3 py-2"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-3 text-base text-[#0F172A] transition-colors focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
             />
           </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium">End time</label>
-            <input
-              type="time"
-              value={endTime}
-              onChange={(e) => setEndTime(e.target.value)}
-              required
-              className="w-full rounded border px-3 py-2"
-            />
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                htmlFor="startTime"
+                className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+              >
+                শুরুর সময়
+              </label>
+              <input
+                id="startTime"
+                type="time"
+                value={startTime}
+                onChange={(e) => setStartTime(e.target.value)}
+                required
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-3 text-base text-[#0F172A] transition-colors focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="endTime"
+                className="mb-1.5 block text-sm font-medium text-[#0F172A]"
+              >
+                শেষের সময়
+              </label>
+              <input
+                id="endTime"
+                type="time"
+                value={endTime}
+                onChange={(e) => setEndTime(e.target.value)}
+                required
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-3 text-base text-[#0F172A] transition-colors focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
+              />
+            </div>
           </div>
-        </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {success && <p className="text-sm text-green-600">{success}</p>}
+          {error && (
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
+              {error}
+            </div>
+          )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded bg-black py-2 text-white disabled:opacity-50"
-        >
-          {loading ? "Creating..." : "Publish Slot"}
-        </button>
-      </form>
+          {success && (
+            <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-2.5 text-sm font-medium text-[#065F46]">
+              {success}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-2 min-h-[48px] w-full rounded-xl bg-[#0F766E] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[#115E59] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/40 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "তৈরি হচ্ছে..." : "স্লট প্রকাশ করুন"}
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

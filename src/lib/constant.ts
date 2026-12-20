@@ -6,6 +6,14 @@ export const LANGUAGES = [
   "French",
   "German",
   "Japanese",
+  "Hindi",
+  "Urdu",
+  "Chinese",
+  "Korean",
+  "Portuguese",
+  "Russian",
+  "Turkish",
+  "Italian",
 ];
 
 export const LEVELS = ["Beginner", "Intermediate", "Advanced", "Native"];
